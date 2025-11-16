@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kirubakaran P — Front End Developer</title>
+
+    <!-- AOS CSS (scroll animations) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+      rel="stylesheet"
+    />
+
+    <!-- Google font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --accent: linear-gradient(90deg, #4facfe, #00f2fe);
+        --bg: #0f1724;
+        --card: #0b1220;
+        --muted: #9aa4b2;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+        background: radial-gradient(
+            ellipse at 10% 10%,
+            rgba(79, 172, 254, 0.07),
+            transparent
+          ),
+          radial-gradient(
+            ellipse at 90% 90%,
+            rgba(0, 242, 254, 0.03),
+            transparent
+          ),
+          #071028;
+        color: #e6eef8;
+        scroll-behavior: smooth;
+      }
+
+      /* NAV */
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 22px;
+        z-index: 50;
+        backdrop-filter: blur(6px);
+        background: linear-gradient(
+          180deg,
+          rgba(7, 16, 40, 0.6),
+          rgba(7, 16, 40, 0.35)
+        );
+        border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+      }
+      .brand .logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        background: var(--accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #04203a;
+        font-weight: 700;
+        box-shadow: 0 6px 20px rgba(12, 34, 56, 0.4);
+      }
+      nav ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      nav a {
+        color: var(--muted);
+        text-decoration: none;
+        padding: 8px 10px;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.18s ease;
+      }
+      nav a:hover,
+      nav a.active {
+        color: #e6eef8;
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      /* container page layout */
+      .wrap {
+        max-width: 1100px;
+        margin: 84px auto;
+        padding: 30px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      /* HERO */
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 360px;
+        gap: 32px;
+        align-items: center;
+      }
+      .hero-card {
+        padding: 30px;
+        border-radius: 14px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        box-shadow: 0 6px 30px rgba(2, 6, 23, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.03);
+      }
+      .hero h1 {
+        margin: 0 0 12px;
+        font-size: 28px;
+        line-height: 1.05;
+      }
+      .hero p {
+        margin: 0 0 18px;
+        color: var(--muted);
+      }
+      .cta-row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .btn {
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 0;
+        cursor: pointer;
+        font-weight: 600;
+        background: var(--accent);
+        color: #032033;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      }
+      .btn.secondary {
+        background: transparent;
+        color: #b9c7d9;
+        border: 1px solid rgba(255, 255, 255, 0.04);
+      }
+
+      /* avatar */
+      .avatar-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .avatar {
+        width: 320px;
+        height: 320px;
+        border-radius: 16px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(0, 0, 0, 0.12)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255, 255, 255, 0.03);
+        flex-direction: column;
+        padding: 22px;
+        text-align: center;
+        transition: transform 0.6s ease;
+      }
+      .avatar:hover {
+        transform: translateY(-8px);
+      }
+      .avatar img {
+        width: 140px;
+        height: 140px;
+        border-radius: 999px;
+        border: 3px solid rgba(255, 255, 255, 0.06);
+        object-fit: cover;
+      }
+      .avatar .name {
+        margin-top: 12px;
+        font-weight: 700;
+      }
+      .avatar .title {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      /* sections */
+      section {
+        padding: 28px;
+        border-radius: 12px;
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.02);
+      }
+      .section-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .section-head h3 {
+        margin: 0;
+        font-size: 18px;
+      }
+      .section-head p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* About */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 360px;
+        gap: 26px;
+        align-items: start;
+      }
+      .bio {
+        color: #cfe6ff;
+        line-height: 1.6;
+      }
+      .info-list {
+        margin-top: 12px;
+        display: grid;
+        gap: 8px;
+      }
+      .info-item {
+        display: flex;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 14px;
+        align-items: center;
+      }
+      .info-item strong {
+        color: #e6eef8;
+        width: 86px;
+        font-weight: 600;
+      }
+
+      /* Skills */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      .skill {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.01),
+          rgba(0, 0, 0, 0.06)
+        );
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.02);
+      }
+      .skill h4 {
+        margin: 0 0 8px;
+        font-size: 15px;
+      }
+      .bar {
+        height: 12px;
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .bar > span {
+        display: block;
+        height: 100%;
+        width: 0;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #4facfe, #00f2fe);
+        transition: width 1200ms cubic-bezier(0.2, 0.9, 0.3, 1);
+      }
+      .skill .percent {
+        float: right;
+        font-weight: 700;
+        color: #dff4ff;
+        font-size: 13px;
+        margin-top: 6px;
+      }
+
+      /* Projects */
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+      }
+      .proj-card {
+        padding: 14px;
+        border-radius: 10px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.01),
+          rgba(0, 0, 0, 0.06)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.03);
+      }
+      .proj-card h5 {
+        margin: 0 0 8px;
+      }
+      .proj-card p {
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .proj-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      /* Contact */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 18px;
+      }
+      .contact-card {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .contact-card a {
+        color: #cfe6ff;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .socials {
+        display: flex;
+        gap: 10px;
+        margin-top: 6px;
+      }
+
+      /* icon styles */
+      .icon-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.02);
+        text-decoration: none;
+        color: #cfe6ff;
+        border: 1px solid rgba(255, 255, 255, 0.03);
+      }
+      .icon-svg {
+        width: 18px;
+        height: 18px;
+        display: inline-block;
+        vertical-align: middle;
+        fill: currentColor;
+      }
+
+      /* footer */
+      footer {
+        text-align: center;
+        padding: 16px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* responsive */
+      @media (max-width: 980px) {
+        .hero,
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+        .avatar {
+          width: 100%;
+          height: auto;
+        }
+        .wrap {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <header class="nav" role="banner">
+      <div class="brand" aria-hidden>
+        <div class="logo">KP</div>
+        <div>
+          <div style="font-weight: 700">Kirubakaran P</div>
+          <div style="font-size: 12px; color: var(--muted); margin-top: 2px">
+            Front End Developer — Chennai
+          </div>
+        </div>
+      </div>
+
+      <nav role="navigation" aria-label="Main navigation">
+        <ul id="navlinks">
+          <li><a href="#home" class="navlink active">Home</a></li>
+          <li><a href="#about" class="navlink">About</a></li>
+          <li><a href="#skills" class="navlink">Skills</a></li>
+          <li><a href="#projects" class="navlink">Projects</a></li>
+          <li><a href="#contact" class="navlink">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrap" id="content">
+      <!-- HERO -->
+      <section
+        id="home"
+        class="hero-card hero"
+        aria-labelledby="home-heading"
+        data-aos="fade-up"
+      >
+        <div>
+          <h1 id="home-heading">
+            Hello — I'm <span style="color: #dff4ff">Kirubakaran P</span>
+          </h1>
+          <p class="muted">
+            I build polished, responsive front-end experiences with HTML, CSS,
+            JavaScript and React.
+          </p>
+
+          <!-- Typing animation target -->
+          <div
+            style="
+              margin: 14px 0 10px;
+              font-weight: 600;
+              font-size: 15px;
+              color: #bfe8ff;
+            "
+          >
+            <span id="typed"></span>
+          </div>
+
+          <div class="cta-row">
+            <button
+              class="btn"
+              onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"
+            >
+              Hire Me
+            </button>
+            <a class="btn secondary" href="mailto:kirubakaran0414@gmail.com"
+              >Email Me</a
+            >
+            <a class="btn secondary" href="#" download="Kirubakaran_Resume.pdf"
+              >Download Resume</a
+            >
+          </div>
+
+          <div style="margin-top: 18px; color: var(--muted); font-size: 13px">
+            <strong>Location:</strong> Chennai &nbsp;&middot;&nbsp;
+            <strong>Role:</strong> Front End Developer (Entry-level)
+          </div>
+        </div>
+
+        <div class="avatar-wrap" data-aos="zoom-in">
+          <div class="avatar">
+            <!-- Use your uploaded photo file name here. Keep the image in same folder as index.html -->
+            <img src="kirubakaran.jpg" alt="Kirubakaran photo" />
+            <div class="name">Kirubakaran P</div>
+            <div class="title">Front End Developer</div>
+            <div style="margin-top: 10px; color: var(--muted); font-size: 13px">
+              B.Tech (IT) — Knowledge Institute of Technology
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" data-aos="fade-up">
+        <div class="section-head">
+          <h3>About</h3>
+          <p>Short intro & background</p>
+        </div>
+
+        <div class="about-grid">
+          <div>
+            <p class="bio">
+              Hi — I'm Kirubakaran, a recent B.Tech (Information Technology)
+              graduate from Knowledge Institute of Technology. I specialize in
+              front-end development and enjoy transforming creative ideas into
+              functional, responsive web applications. I'm seeking an
+              entry-level role where I can contribute, learn, and grow within a
+              product-focused team.
+            </p>
+
+            <div class="info-list" aria-hidden>
+              <div class="info-item">
+                <strong>Email</strong>
+                <a
+                  href="mailto:kirubakaran0414@gmail.com"
+                  style="color: #bfe8ff"
+                  >kirubakaran0414@gmail.com</a
+                >
+              </div>
+              <div class="info-item">
+                <strong>Location</strong> Chennai, India
+              </div>
+              <div class="info-item">
+                <strong>LinkedIn</strong>
+                <a
+                  class="icon-btn"
+                  href="https://www.linkedin.com/in/kirubakaran-p-abb14124b/"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <!-- LinkedIn SVG -->
+                  <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4V8zM8.5 8h3.8v2.2h.1c.5-1 1.8-2.2 3.7-2.2 3.9 0 4.6 2.6 4.6 6v9.9h-4V15c0-2.1-.04-4.8-3-4.8-3 0-3.4 2.3-3.4 4.6V24h-4V8z"
+                    />
+                  </svg>
+                  linkedin
+                </a>
+              </div>
+              <div class="info-item">
+                <strong>GitHub</strong>
+                <a
+                  class="icon-btn"
+                  href="https://github.com/"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <!-- GitHub SVG -->
+                  <svg class="icon-svg" viewBox="0 0 16 16" aria-hidden="true">
+                    <path
+                      d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2 .37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.6 7.6 0 018 4.58c.68.003 1.36.092 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+                    />
+                  </svg>
+                  github
+                </a>
+              </div>
+              <div class="info-item"><strong>Phone</strong> 9361290122</div>
+            </div>
+          </div>
+
+          <div>
+            <div style="margin-bottom: 12px" class="section-head">
+              <h3>Quick facts</h3>
+              <p>Skills & strengths</p>
+            </div>
+            <ul
+              style="
+                margin: 0;
+                padding-left: 18px;
+                color: var(--muted);
+                line-height: 1.8;
+              "
+            >
+              <li>Strong foundation in HTML, CSS and modern JavaScript</li>
+              <li>
+                Experience building responsive sites & e-commerce front-ends
+              </li>
+              <li>Comfortable with React JS for component-based UI</li>
+              <li>Problem-solving and eagerness to learn new tools</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" data-aos="fade-up">
+        <div class="section-head">
+          <h3>Skills</h3>
+          <p>Technical stack — intermediate level</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill" data-aos="fade-right">
+            <h4>HTML</h4>
+            <div class="bar" data-percent="95"><span></span></div>
+            <div class="percent">95%</div>
+          </div>
+
+          <div class="skill" data-aos="fade-left">
+            <h4>CSS</h4>
+            <div class="bar" data-percent="90"><span></span></div>
+            <div class="percent">90%</div>
+          </div>
+
+          <div class="skill" data-aos="fade-right">
+            <h4>JavaScript</h4>
+            <div class="bar" data-percent="85"><span></span></div>
+            <div class="percent">85%</div>
+          </div>
+
+          <div class="skill" data-aos="fade-left">
+            <h4>React JS</h4>
+            <div class="bar" data-percent="80"><span></span></div>
+            <div class="percent">80%</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" data-aos="fade-up">
+        <div class="section-head">
+          <h3>Projects</h3>
+          <p>Selected highlights — responsive & interactive</p>
+        </div>
+
+        <div class="projects">
+          <article class="proj-card" data-aos="zoom-in">
+            <h5>Responsive Web Design</h5>
+            <p>
+              A fully responsive multi-page website built with semantic HTML,
+              CSS Grid/Flexbox and mobile-first approach. Accessible and
+              performance-optimized.
+            </p>
+            <div class="proj-actions">
+              <a class="btn secondary" href="#" target="_blank" rel="noopener"
+                >Demo</a
+              >
+              <a class="btn" href="#" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <article class="proj-card" data-aos="zoom-in" data-aos-delay="80">
+            <h5>E-commerce Frontend</h5>
+            <p>
+              Product listing, product details, cart UI and smooth interactions.
+              Built components with React for reusability and quick iteration.
+            </p>
+            <div class="proj-actions">
+              <a class="btn secondary" href="#" target="_blank" rel="noopener"
+                >Demo</a
+              >
+              <a class="btn" href="#" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <!-- Add more project cards as needed -->
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" data-aos="fade-up">
+        <div class="section-head">
+          <h3>Contact</h3>
+          <p>Let's connect — open to entry-level roles & internships</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div style="color: var(--muted)">Email</div>
+            <a class="icon-btn" href="mailto:kirubakaran0414@gmail.com">
+              <!-- Email SVG -->
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 13L2 6.76V18a2 2 0 002 2h16a2 2 0 002-2V6.76L12 13zM12 11L22 4H2l10 7z"
+                />
+              </svg>
+              kirubakaran0414@gmail.com
+            </a>
+
+            <div style="color: var(--muted); margin-top: 10px">LinkedIn</div>
+            <a
+              class="icon-btn"
+              href="https://www.linkedin.com/in/kirubakaran-p-abb14124b/"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4V8zM8.5 8h3.8v2.2h.1c.5-1 1.8-2.2 3.7-2.2 3.9 0 4.6 2.6 4.6 6v9.9h-4V15c0-2.1-.04-4.8-3-4.8-3 0-3.4 2.3-3.4 4.6V24h-4V8z"
+                />
+              </svg>
+              linkedin.com/in/kirubakaran-p-abb14124b
+            </a>
+
+            <div style="color: var(--muted); margin-top: 10px">GitHub</div>
+            <a
+              class="icon-btn"
+              href="https://github.com/"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg class="icon-svg" viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2 .37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.6 7.6 0 018 4.58c.68.003 1.36.092 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+                />
+              </svg>
+              github.com
+            </a>
+
+            <div class="socials" aria-hidden>
+              <a
+                class="btn secondary"
+                href="https://www.linkedin.com/in/kirubakaran-p-abb14124b/"
+                target="_blank"
+                >LinkedIn</a
+              >
+              <a
+                class="btn secondary"
+                href="https://github.com/"
+                target="_blank"
+                >GitHub</a
+              >
+            </div>
+          </div>
+
+          <div
+            style="
+              padding: 12px;
+              border-radius: 10px;
+              background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.01),
+                rgba(0, 0, 0, 0.04)
+              );
+              border: 1px solid rgba(255, 255, 255, 0.03);
+            "
+          >
+            <form id="contactForm" onsubmit="handleContact(event)" novalidate>
+              <label
+                style="
+                  font-size: 13px;
+                  color: var(--muted);
+                  display: block;
+                  margin-bottom: 6px;
+                "
+                >Message</label
+              >
+              <textarea
+                id="message"
+                rows="6"
+                placeholder="Write a short message..."
+                style="
+                  width: 100%;
+                  padding: 10px;
+                  border-radius: 8px;
+                  border: 1px solid rgba(255, 255, 255, 0.03);
+                  background: transparent;
+                  color: inherit;
+                "
+              ></textarea>
+              <div style="display: flex; gap: 8px; margin-top: 10px">
+                <button class="btn" type="submit">Send</button>
+                <button
+                  type="button"
+                  class="btn secondary"
+                  onclick="document.getElementById('message').value=''"
+                >
+                  Clear
+                </button>
+              </div>
+              <div
+                id="contactNotice"
+                style="margin-top: 10px; color: var(--muted); font-size: 13px"
+              ></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        © <span id="year"></span> Kirubakaran P • Built with HTML • CSS •
+        JavaScript • React (learning) •
+        <a
+          href="https://www.linkedin.com/in/kirubakaran-p-abb14124b/"
+          target="_blank"
+          rel="noopener"
+          style="color: #bfe8ff; text-decoration: none; margin-left: 6px"
+          >LinkedIn</a
+        >
+      </footer>
+    </main>
+
+    <!-- Typed.js -->
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <!-- AOS JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+      // ---- typed.js initialization (Hero typing) ----
+      document.addEventListener("DOMContentLoaded", () => {
+        const typed = new Typed("#typed", {
+          strings: [
+            "Front End Developer.",
+            "React Enthusiast.",
+            "I build responsive & animated UI.",
+            "Open to entry-level roles.",
+          ],
+          typeSpeed: 50,
+          backSpeed: 28,
+          backDelay: 1400,
+          startDelay: 300,
+          loop: true,
+          showCursor: true,
+          cursorChar: "|",
+        });
+      });
+
+      // ---- AOS init (scroll animations) ----
+      AOS.init({
+        duration: 700,
+        offset: 80,
+        easing: "ease-in-out",
+        once: false,
+      });
+
+      // ---- animate skill bars when they enter viewport ----
+      const skillBars = document.querySelectorAll(".bar");
+      const skillsObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const bar = entry.target.querySelector("span");
+              const percent = entry.target.getAttribute("data-percent") || "70";
+              bar.style.width = percent + "%";
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+
+      skillBars.forEach((b) => skillsObserver.observe(b));
+
+      // ---- navbar active link updating ----
+      const navLinks = document.querySelectorAll(".navlink");
+      const sections = Array.from(navLinks).map((a) =>
+        document.querySelector(a.getAttribute("href"))
+      );
+      window.addEventListener("scroll", () => {
+        const scrollPos = window.scrollY + 80;
+        sections.forEach((sec, idx) => {
+          if (!sec) return;
+          if (
+            scrollPos >= sec.offsetTop &&
+            scrollPos < sec.offsetTop + sec.offsetHeight
+          ) {
+            navLinks.forEach((l) => l.classList.remove("active"));
+            navLinks[idx].classList.add("active");
+          }
+        });
+      });
+
+      // ---- contact form simple handler (no backend) ----
+      function handleContact(e) {
+        e.preventDefault();
+        const msg = document.getElementById("message").value.trim();
+        const notice = document.getElementById("contactNotice");
+        if (!msg) {
+          notice.textContent = "Please write a short message before sending.";
+          return;
+        }
+        // For now just show a friendly message — integrate an email service or backend to actually send.
+        notice.style.color = "#bfe8ff";
+        notice.textContent =
+          "Thanks! Your message is ready — integrate a backend or email service to send it.";
+        document.getElementById("message").value = "";
+      }
+
+      // set year
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
